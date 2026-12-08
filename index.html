@@ -98,6 +98,9 @@ h2{font-size:clamp(28px,5.4vw,38px);margin:4px 0 8px}
 .opt.big{min-height:150px}
 .opt.big .face{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--gold);line-height:1}
 .opt.wide{flex-direction:row;justify-content:flex-start;text-align:left;min-height:76px;padding:14px 18px}
+#meetGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#meetGrid .opt.wide{min-height:52px;padding:10px 8px;justify-content:center;text-align:center;font-size:16px;line-height:1.3}
+@media(max-width:640px){#meetGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#meetGrid .opt.wide{min-height:48px;padding:8px 4px;font-size:15px}}
 .counter{display:inline-block;margin:0 0 14px;font-size:20px;font-weight:700;color:var(--navy);background:var(--gold-soft);border-radius:99px;padding:4px 14px}
 .other{margin:12px 0 0;display:none}
 .other.on{display:block}
@@ -487,7 +490,8 @@ footer .copy{margin-top:8px;color:#c9c4b6}
   paintCh();
 
   /* ---------- 動態選項 ---------- */
-  var INDUSTRIES = ["室內設計","裝潢工程","會計記帳","律師法務","保險理財","銀行貸款","不動產","行銷廣告","印刷設計","攝影影像","餐飲美食","醫療診所","健康美容","資訊網站","教育培訓","企業顧問"];
+  /* 2026-12-08：BNI 出現頻率最高的 50 個專業類別（真鑽／真誠／真鑫／真愛＋籌備會會員、13 分會座位表、來賓職業合計 429 筆歸類統計，依次數排序） */
+  var INDUSTRIES = ["教育培訓","網路行銷","食品農產批發","裝修工程","音樂藝術教學","餐廳美食","醫療診所","AI應用顧問","財富管理","企業管理顧問","人壽保險","兒童才藝補教","美容美體","服飾配件","品牌設計","身心靈療癒","印刷輸出","烘焙甜點","律師法務","商用設備","清潔服務","整復推拿","生命禮儀","水電空調","汽車銷售","家具寢具","室內設計","網站系統開發","長照居家","旅遊旅行社","媒體公關","汽車保修美容","活動企劃","茶葉咖啡","會計記帳","產物保險","不動產仲介","銀行貸款","政府補助顧問","寵物服務","綠能環保","短影音製作","珠寶銀樓","酒類代理","命理風水","美髮造型","金流支付","婚禮顧問","金屬加工","地政士"];
   $("#meetGrid").innerHTML = INDUSTRIES.map(function(n){ return '<button type="button" class="opt wide" data-v="'+n+'">'+n+'</button>'; }).join("") + '<button type="button" class="opt wide" data-v="其他" data-other="1"><span class="sym">＋</span>其他</button>';
   var REASON_NO = ["開會時間太早","費用考量","出席要求","還不了解規則","目前沒有需求","我的行業已有會員","想先多來幾次"];
   var REASON_YES = ["想擴大人脈","想要穩定的引薦","想學商務技巧","喜歡這個團隊氛圍","想找合作夥伴"];
