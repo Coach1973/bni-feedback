@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BNI 分會・來賓回饋分享表</title>
+<meta name="description" content="感謝您今天來到 BNI 分會。用手機點一點，約 2 分鐘，就能留下您的回饋，也看見您想去的 B 點。">
+<meta property="og:title" content="BNI 分會・來賓回饋分享表">
+<meta property="og:description" content="用手機點一點，約 2 分鐘留下您的回饋。">
+<meta property="og:image" content="images/hero.webp">
+<meta name="theme-color" content="#14213D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213D; --navy-2:#1d2d52; --navy-3:#2a3c66;
+  --gold:#C9A227; --gold-2:#e3bf4f; --gold-soft:#f4e7bf;
+  --red:#C8102E; --paper:#F7F1E3; --paper-2:#efe6d0; --card:#fffdf7;
+  --line:#e0d3b3; --ink:#14213D; --ink-2:#3d4a66; --mute:#5f6678;
+  --ok:#1f8a4c;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --r:18px; --bar:68px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 21px/1.75 var(--sans);overflow-x:clip;
+  word-break:keep-all;line-break:strict;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+@media(max-width:560px){body{word-break:normal;overflow-wrap:anywhere}}
+.nw{white-space:nowrap}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- 表頭 ---------- */
+.top{position:sticky;top:0;z-index:40;height:var(--bar);background:rgba(20,33,61,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.top .in{max-width:880px;margin:0 auto;height:100%;padding:0 18px;display:flex;align-items:center;gap:16px}
+.brand{color:#fff;text-decoration:none;font-family:var(--serif);font-weight:900;font-size:22px;white-space:nowrap;display:flex;align-items:center;gap:10px;min-width:0}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 3px rgba(200,16,46,.25)}
+.brand .ch{overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:90px}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .45s var(--ease)}
+.prog .pct{font-size:20px;font-weight:700;color:var(--gold-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- 版面 ---------- */
+main{max-width:880px;margin:0 auto;padding:0 18px 40px}
+.step{display:none;padding:26px 0 10px;animation:in .45s var(--ease)}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 0 6px}
+.kick b{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;background:var(--navy);color:var(--gold-2);font-family:var(--serif);letter-spacing:0}
+h1,h2{font-family:var(--serif);font-weight:900;line-height:1.3;margin:0}
+h2{font-size:clamp(28px,5.4vw,38px);margin:4px 0 8px}
+.hint{color:var(--mute);margin:0 0 20px;font-size:20px}
+
+/* ---------- 封面 ---------- */
+.cover{position:relative;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff;margin-top:6px;box-shadow:0 24px 60px -24px rgba(20,33,61,.55)}
+.cover img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:70% 40%}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.92) 0%,rgba(20,33,61,.72) 38%,rgba(20,33,61,0) 66%)}
+.cover .txt{position:absolute;left:0;top:0;bottom:0;width:58%;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
+.cover .eyebrow{font-size:20px;letter-spacing:.16em;color:var(--gold-2);font-weight:700}
+.cover h1{font-size:clamp(32px,4.6vw,48px);margin:10px 0 10px}
+.cover h1 .ch{color:var(--gold-2);display:block}
+.cover .date{font-size:20px;color:#e9e3d2}
+@media(max-width:720px){
+  .cover img{aspect-ratio:4/3;object-position:78% 40%}
+  .cover .shade{background:linear-gradient(0deg,rgba(20,33,61,.96) 0%,rgba(20,33,61,.78) 42%,rgba(20,33,61,0) 70%)}
+  .cover .txt{position:static;width:auto;padding:0 22px 24px;margin-top:-118px;position:relative}
+}
+.thanks-note{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:20px 0 0;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-size:20px;border-radius:999px;padding:6px 16px;background:var(--navy);color:#fff}
+.chips li b{color:var(--gold-2)}
+.chfield{margin:20px 0 0}
+.chfield label{display:block;font-weight:700;margin:0 0 6px}
+
+/* ---------- 選項卡 ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  min-height:108px;padding:16px 12px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);cursor:pointer;
+  font-size:21px;font-weight:700;line-height:1.4;transition:transform .16s var(--ease),border-color .16s,box-shadow .16s,background .16s}
+.opt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.opt:active{transform:scale(.98)}
+.opt img{width:76px;height:76px;border-radius:50%}
+.opt .sub{font-size:20px;font-weight:400;color:var(--mute)}
+.opt .sym{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1;color:var(--gold)}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 12px 28px -12px rgba(20,33,61,.6)}
+.opt[aria-pressed=true] .sub{color:#d8dbe4}
+.opt[aria-pressed=true] .sym{color:var(--gold-2)}
+.opt[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:20px;line-height:30px;font-weight:900}
+.opt.dim{opacity:.45}
+.opt.big{min-height:150px}
+.opt.big .face{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.opt.wide{flex-direction:row;justify-content:flex-start;text-align:left;min-height:76px;padding:14px 18px}
+.counter{display:inline-block;margin:0 0 14px;font-size:20px;font-weight:700;color:var(--navy);background:var(--gold-soft);border-radius:99px;padding:4px 14px}
+.other{margin:12px 0 0;display:none}
+.other.on{display:block}
+input[type=text],input[type=tel],textarea{width:100%;font-size:21px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical}
+.sub-q{margin:22px 0 0;padding:18px 18px 20px;border-radius:var(--r);background:var(--paper-2);display:none}
+.sub-q.on{display:block;animation:in .4s var(--ease)}
+.sub-q h3{font-size:22px;margin:0 0 12px;font-family:var(--serif)}
+
+/* ---------- 價值量表 ---------- */
+.meter{height:10px;border-radius:99px;background:var(--paper-2);overflow:hidden;width:80%}
+.meter i{display:block;height:100%;background:var(--gold)}
+.opt[aria-pressed=true] .meter{background:rgba(255,255,255,.2)}
+
+/* ---------- A→B ---------- */
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:26px;margin:6px 0 0}
+.bridge img{border-radius:16px;aspect-ratio:1/1;object-fit:cover}
+.bridge h2{color:#fff}
+.bridge p{color:#e5e1d6;margin:0 0 12px}
+.bridge .ab{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.bridge .ab span{border:1px solid rgba(227,191,79,.6);border-radius:99px;padding:4px 14px;font-size:20px;color:var(--gold-2)}
+@media(max-width:720px){.bridge{grid-template-columns:1fr;padding:20px}}
+
+/* ---------- 客戶來源分配 ---------- */
+.mix{display:grid;gap:12px}
+.mix .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.mix .nm{font-weight:700}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:28px;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:active{background:var(--gold-soft)}
+.stepper output{min-width:70px;text-align:center;font-weight:900;font-size:24px;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--paper-2);margin:16px 0 8px}
+.stack i{display:block;height:100%;transition:width .3s var(--ease)}
+.sum{font-size:20px;font-weight:700}
+.sum.ok{color:var(--ok)}
+
+/* ---------- 下方按鈕 ---------- */
+.nav{display:flex;gap:12px;margin:28px 0 0;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:21px;text-decoration:none;transition:transform .15s var(--ease),background .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--red);color:#fff;flex:1;box-shadow:0 12px 26px -12px rgba(200,16,46,.7)}
+.btn-main:hover{background:#ad0d27}
+.btn-main[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-back{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.err{color:var(--red);font-weight:700;font-size:20px;margin:12px 0 0;min-height:1.6em}
+
+/* ---------- 聯絡 ---------- */
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;margin:0 0 6px}
+.form .req{color:var(--red)}
+
+/* ---------- 完成 ---------- */
+.done-hero{position:relative;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff}
+.done-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:70% 50%}
+.done-hero .txt{position:absolute;left:0;top:0;bottom:0;width:62%;padding:30px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(20,33,61,.94),rgba(20,33,61,.55) 75%,rgba(20,33,61,0))}
+.done-hero h2{color:#fff;font-size:clamp(28px,4.4vw,42px)}
+.done-hero p{margin:6px 0 0;color:#efe9da}
+@media(max-width:720px){.done-hero img{aspect-ratio:4/3}.done-hero .txt{position:relative;width:auto;margin-top:-150px;background:linear-gradient(0deg,rgba(20,33,61,.97) 55%,rgba(20,33,61,0));padding:60px 22px 22px}}
+.passport{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:20px 0 0}
+.passport h3{font-family:var(--serif);font-size:24px;margin:0 0 10px}
+.passport .goals{display:flex;flex-wrap:wrap;gap:10px}
+.passport .goals span{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:99px;padding:4px 14px 4px 4px;font-size:20px}
+.passport .goals img{width:36px;height:36px;border-radius:50%}
+.callnote{margin:16px 0 0;padding:16px 18px;border-left:5px solid var(--red);background:#fff;border-radius:12px}
+
+/* ---------- 給分會幹部 ---------- */
+.lead{margin:46px 0 0;padding:22px;border-radius:var(--r);border:2px dashed var(--line);background:rgba(255,255,255,.5)}
+.lead summary{cursor:pointer;font-weight:700;font-size:21px;color:var(--navy)}
+.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.lead .row{grid-template-columns:1fr}}
+.lead .out{word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:20px;margin:10px 0}
+.lead .acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- 頁尾 ---------- */
+footer{background:var(--navy);color:#e7e2d3;margin-top:40px}
+footer .in{max-width:880px;margin:0 auto;padding:30px 18px 40px;display:grid;gap:8px;font-size:20px}
+footer a{color:#fff;text-decoration:none}
+footer a b,footer b{color:var(--gold-2)}
+footer .copy{margin-top:8px;color:#c9c4b6}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;border-radius:99px;padding:12px 22px;font-size:20px;transition:all .3s var(--ease);z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" id="brandTop" href="#"><span class="dot"></span><span class="ch" id="brandCh">BNI 來賓回饋</span></a>
+    <div class="prog" aria-label="填寫進度"><div class="bar"><i id="progBar"></i></div><span class="pct" id="progPct">0%</span></div>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- 0 封面 -->
+<section class="step on" data-step="intro">
+  <div class="cover">
+    <img src="images/hero.webp" alt="清晨的商務早餐會，會員微笑著和第一次來的來賓握手" width="1600" height="1067">
+    <div class="shade"></div>
+    <div class="txt">
+      <div class="eyebrow">GUEST FEEDBACK</div>
+      <h1><span class="chTitle">BNI 分會</span><span class="ch">來賓回饋分享表</span></h1>
+      <div class="date" id="today"></div>
+    </div>
+  </div>
+  <div class="thanks-note">非常感謝您抽出時間填寫這份回饋分享表。您的寶貴意見，會成為我們分會領導團隊持續改善會議流程的重要參考，我們深表謝意！期待您再次光臨。</div>
+  <ul class="chips"><li>約 <b>2 分鐘</b></li><li><b>幾乎都用點的</b></li><li>答案只給本分會</li></ul>
+  <div class="chfield" id="chField" hidden>
+    <label for="chInput">今天參加的是哪一個分會？</label>
+    <input type="text" id="chInput" maxlength="30" placeholder="例如：真誠分會">
+  </div>
+  <div class="nav"><button class="btn btn-main" type="button" data-go="next">開始填寫 →</button></div>
+
+  <details class="lead">
+    <summary>分會幹部專用：產生你們分會的專屬連結</summary>
+    <p class="hint">填好分會名稱與諮詢人員，連結打開時就會自動帶上。傳給來賓、印成 QR 都可以。</p>
+    <div class="row">
+      <input type="text" id="genCh" maxlength="30" placeholder="分會名稱（例：真誠分會）">
+      <input type="text" id="genBy" maxlength="20" placeholder="諮詢人員（選填）">
+    </div>
+    <div class="out" id="genOut">https://event.bymyway.com/curated/bni-feedback/</div>
+    <div class="acts">
+      <button class="btn btn-gold" type="button" id="genCopy">複製連結</button>
+      <a class="btn btn-back" id="genLine" href="#" target="_blank" rel="noopener">用 LINE 傳</a>
+    </div>
+  </details>
+</section>
+
+<!-- 1 來源 -->
+<section class="step" data-step="source" data-q="1">
+  <div class="kick"><b>1</b>認識的起點</div>
+  <h2>請問您是如何知道 BNI 的？</h2>
+  <p class="hint">點一個最接近的。</p>
+  <div class="grid" data-key="source" data-mode="single">
+    <button type="button" class="opt" data-v="朋友介紹"><span class="sym">友</span>朋友介紹</button>
+    <button type="button" class="opt" data-v="會員邀請"><span class="sym">邀</span>會員邀請</button>
+    <button type="button" class="opt" data-v="報章雜誌"><span class="sym">報</span>報章雜誌</button>
+    <button type="button" class="opt" data-v="網際網路"><span class="sym">網</span>網際網路</button>
+    <button type="button" class="opt" data-v="社群媒體"><span class="sym">群</span>社群媒體</button>
+    <button type="button" class="opt" data-v="其他" data-other="1"><span class="sym">＋</span>其他</button>
+  </div>
+  <div class="other" data-other-of="source"><input type="text" maxlength="60" placeholder="請寫一下是怎麼知道的"></div>
+</section>
+
+<!-- 2 印象三件事 -->
+<section class="step" data-step="impress" data-q="2">
+  <div class="kick"><b>2</b>今天的亮點</div>
+  <h2>本分會讓您印象最深刻的三件事</h2>
+  <p class="hint">選三個（少於三個也可以）。</p>
+  <div class="counter" id="impCount">已選 0 / 3</div>
+  <div class="grid" data-key="impress" data-mode="multi" data-max="3">
+    <button type="button" class="opt" data-v="會員 60 秒自我介紹"><img src="images/ic-speech.webp" alt="" width="240" height="240"><span>會員 <span class="nw">60 秒</span>自我介紹</span></button>
+    <button type="button" class="opt" data-v="主題簡報"><img src="images/ic-talk.webp" alt="" width="240" height="240">主題簡報</button>
+    <button type="button" class="opt" data-v="引薦的交換"><img src="images/ic-referral.webp" alt="" width="240" height="240">引薦的交換</button>
+    <button type="button" class="opt" data-v="成果與感謝分享"><img src="images/ic-trophy.webp" alt="" width="240" height="240">成果與感謝分享</button>
+    <button type="button" class="opt" data-v="準時精準的流程"><img src="images/ic-ontime.webp" alt="" width="240" height="240">準時精準的流程</button>
+    <button type="button" class="opt" data-v="熱情的接待"><img src="images/ic-host.webp" alt="" width="240" height="240">熱情的接待</button>
+    <button type="button" class="opt" data-v="多元專業的行業"><img src="images/ic-diverse.webp" alt="" width="240" height="240">多元專業的行業</button>
+    <button type="button" class="opt" data-v="早餐交流時光"><img src="images/ic-breakfast.webp" alt="" width="240" height="240">早餐交流時光</button>
+    <button type="button" class="opt" data-v="真誠互助的氛圍"><img src="images/ic-handshake.webp" alt="" width="240" height="240">真誠互助的氛圍</button>
+  </div>
+  <div class="opt-other-wrap" style="margin-top:14px">
+    <button type="button" class="opt wide" data-key-extra="impress" data-v="其他" data-other="1" style="width:100%"><span class="sym">＋</span>還有別的，我想寫</button>
+  </div>
+  <div class="other" data-other-of="impress"><input type="text" maxlength="80" placeholder="印象深刻的是……"></div>
+</section>
+
+<!-- 3 再來 -->
+<section class="step" data-step="again" data-q="3">
+  <div class="kick"><b>3</b>下一次</div>
+  <h2>您是否有意願再次成為本分會的來賓？</h2>
+  <p class="hint">&nbsp;</p>
+  <div class="grid two" data-key="again" data-mode="single">
+    <button type="button" class="opt big" data-v="是"><span class="face">是</span><span class="sub">很樂意再來</span></button>
+    <button type="button" class="opt big" data-v="否"><span class="face">否</span><span class="sub">暫時不用</span></button>
+  </div>
+</section>
+
+<!-- 4 類似活動 -->
+<section class="step" data-step="similar" data-q="4">
+  <div class="kick"><b>4</b>經驗對照</div>
+  <h2>您以前是否參加過類似 BNI 的商業活動？</h2>
+  <p class="hint">例如其他商會、扶輪社、獅子會、商務社團。</p>
+  <div class="grid two" data-key="similar" data-mode="single">
+    <button type="button" class="opt big" data-v="是"><span class="face">是</span><span class="sub">參加過</span></button>
+    <button type="button" class="opt big" data-v="否"><span class="face">否</span><span class="sub">第一次</span></button>
+  </div>
+  <div class="sub-q" id="cmpBox">
+    <h3>和您參加過的活動比起來，BNI 較：</h3>
+    <div class="grid" data-key="compare" data-mode="single">
+      <button type="button" class="opt" data-v="好"><span class="sym">↑</span>比較好</button>
+      <button type="button" class="opt" data-v="相同"><span class="sym">＝</span>差不多</button>
+      <button type="button" class="opt" data-v="差"><span class="sym">↓</span>比較差</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 價值 -->
+<section class="step" data-step="value" data-q="5">
+  <div class="kick"><b>5</b>價值感</div>
+  <h2>您覺得 BNI 對您而言，價值是？</h2>
+  <p class="hint">&nbsp;</p>
+  <div class="grid" data-key="value" data-mode="single">
+    <button type="button" class="opt big" data-v="有價值"><span class="meter"><i style="width:100%"></i></span>有價值</button>
+    <button type="button" class="opt big" data-v="普通"><span class="meter"><i style="width:55%"></i></span>普通</button>
+    <button type="button" class="opt big" data-v="沒價值"><span class="meter"><i style="width:15%"></i></span>沒價值</button>
+  </div>
+</section>
+
+<!-- 6 引薦 -->
+<section class="step" data-step="referral" data-q="6">
+  <div class="kick"><b>6</b>引薦</div>
+  <h2>您覺得加入 BNI 成為會員，可以收到業務引薦嗎？</h2>
+  <p class="hint">&nbsp;</p>
+  <div class="grid" data-key="referral" data-mode="single">
+    <button type="button" class="opt big" data-v="是"><span class="face">是</span><span class="sub">應該可以</span></button>
+    <button type="button" class="opt big" data-v="不確定"><span class="face">？</span><span class="sub">不確定</span></button>
+    <button type="button" class="opt big" data-v="否"><span class="face">否</span><span class="sub">應該不行</span></button>
+  </div>
+</section>
+
+<!-- 7 過橋 -->
+<section class="step" data-step="bridge" data-plain="1">
+  <div class="bridge">
+    <img src="images/road.webp" alt="一條金色小路從山腳的小工作室，一路經過橋和互相交棒的人，通到山頂的辦公大樓" width="900" height="900">
+    <div>
+      <div class="kick" style="color:var(--gold-2)">從 A 點到 B 點</div>
+      <h2>導航的第一件事，是問您現在在哪裡。</h2>
+      <p>人在高雄去台北，是 <span class="nw">200 多公里</span>；人在北京去台北，是 <span class="nw">2,000 多公里</span>。目的地一樣，路完全不同。</p>
+      <p>接下來四題，幫我們看見您想去的 B 點、您現在的 A 點。這正是分會夥伴能幫您搭橋的地方。</p>
+      <div class="ab"><span>B 點：想去哪</span><span>A 點：現在在哪</span><span>誰能幫您</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 目標 -->
+<section class="step" data-step="goals" data-q="7">
+  <div class="kick"><b>7</b>B 點</div>
+  <h2>未來一年，您最想讓生意走到哪裡？</h2>
+  <p class="hint">可以複選。</p>
+  <div class="grid" data-key="goals" data-mode="multi" data-max="9">
+    <button type="button" class="opt" data-v="增加營業額"><img src="images/ic-revenue.webp" alt="" width="240" height="240">增加營業額</button>
+    <button type="button" class="opt" data-v="增加顧客數"><img src="images/ic-customers.webp" alt="" width="240" height="240">增加顧客數</button>
+    <button type="button" class="opt" data-v="展店"><img src="images/ic-stores.webp" alt="" width="240" height="240">展店</button>
+    <button type="button" class="opt" data-v="壯大團隊"><img src="images/ic-team.webp" alt="" width="240" height="240">壯大團隊</button>
+    <button type="button" class="opt" data-v="找合作廠商"><img src="images/ic-partners.webp" alt="" width="240" height="240">找合作廠商</button>
+    <button type="button" class="opt" data-v="接高客單案子"><img src="images/ic-highticket.webp" alt="" width="240" height="240">接高客單案子</button>
+    <button type="button" class="opt" data-v="提升知名度"><img src="images/ic-brand.webp" alt="" width="240" height="240">提升知名度</button>
+    <button type="button" class="opt" data-v="增加淨收益"><img src="images/ic-netprofit.webp" alt="" width="240" height="240">增加淨收益</button>
+    <button type="button" class="opt" data-v="其他" data-other="1"><img src="images/ic-compass.webp" alt="" width="240" height="240">其他方向</button>
+  </div>
+  <div class="other" data-other-of="goals"><input type="text" maxlength="80" placeholder="您想去的方向是……"></div>
+</section>
+
+<!-- 9 客戶來源 -->
+<section class="step" data-step="channel" data-q="8">
+  <div class="kick"><b>8</b>A 點</div>
+  <h2>現在，您的客戶大多從哪裡來？</h2>
+  <p class="hint">按 ＋ − 調整比例，大概就好。</p>
+  <div class="mix" id="mix"></div>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+  <div class="sum" id="mixSum">加起來 0%</div>
+</section>
+
+<!-- 10 團隊 -->
+<section class="step" data-step="team" data-q="9">
+  <div class="kick"><b>9</b>A 點</div>
+  <h2>您現在的團隊有多大？</h2>
+  <p class="hint">含合夥人、正職與兼職夥伴。</p>
+  <div class="grid two" data-key="team" data-mode="single">
+    <button type="button" class="opt wide" data-v="一人工作室"><span class="sym">1</span>一人工作室</button>
+    <button type="button" class="opt wide" data-v="2～5 人"><span class="sym">5</span><span class="nw">2～5 人</span></button>
+    <button type="button" class="opt wide" data-v="6～20 人"><span class="sym">20</span><span class="nw">6～20 人</span></button>
+    <button type="button" class="opt wide" data-v="20 人以上"><span class="sym">20+</span><span class="nw">20 人以上</span></button>
+  </div>
+</section>
+
+<!-- 11 想認識 -->
+<section class="step" data-step="meet" data-q="10">
+  <div class="kick"><b>10</b>誰能幫您搭橋</div>
+  <h2>如果能認識幾位夥伴，您最想認識哪些行業？</h2>
+  <p class="hint">最多選五個。分會會幫您留意。</p>
+  <div class="counter" id="meetCount">已選 0 / 5</div>
+  <div class="grid four" data-key="meet" data-mode="multi" data-max="5" id="meetGrid"></div>
+  <div class="other" data-other-of="meet"><input type="text" maxlength="60" placeholder="想認識的行業是……"></div>
+</section>
+
+<!-- 12 加入 -->
+<section class="step" data-step="join" data-q="11">
+  <div class="kick"><b>11</b>最後一個選擇</div>
+  <h2>您想加入 BNI，成為本分會的會員嗎？</h2>
+  <p class="hint">&nbsp;</p>
+  <div class="grid" data-key="join" data-mode="single">
+    <button type="button" class="opt big" data-v="是"><span class="face">是</span><span class="sub">我想加入</span></button>
+    <button type="button" class="opt big" data-v="想多了解"><span class="face">？</span><span class="sub">想再多了解</span></button>
+    <button type="button" class="opt big" data-v="否"><span class="face">否</span><span class="sub">目前不考慮</span></button>
+  </div>
+  <div class="sub-q" id="reasonBox">
+    <h3 id="reasonTitle">原因是？（可複選）</h3>
+    <div class="grid two" data-key="reason" data-mode="multi" data-max="9" id="reasonGrid"></div>
+    <div class="other" data-other-of="reason"><input type="text" maxlength="80" placeholder="請寫一下原因"></div>
+  </div>
+</section>
+
+<!-- 13 聯絡 -->
+<section class="step" data-step="contact" data-q="12">
+  <div class="kick"><b>12</b>留下聯絡方式</div>
+  <h2>最後，請留下您的大名與聯絡方式</h2>
+  <p class="hint">只給本分會使用，不會外流。</p>
+  <div class="form">
+    <div><label for="fName">您的尊姓大名 <span class="req">＊</span></label><input type="text" id="fName" maxlength="20" autocomplete="name" placeholder="例如：王小明"></div>
+    <div><label for="fPhone">您的聯絡電話 <span class="req">＊</span></label><input type="tel" id="fPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="例如：0912-345-678"></div>
+    <div><label for="fBiz">您的主要業務 <span class="req">＊</span></label><input type="text" id="fBiz" maxlength="60" placeholder="例如：品牌攝影、商空設計"></div>
+    <div>
+      <label>方便接電話的時段（可複選）</label>
+      <div class="grid four" data-key="callback" data-mode="multi" data-max="4">
+        <button type="button" class="opt wide" data-v="平日上午">平日上午</button>
+        <button type="button" class="opt wide" data-v="平日下午">平日下午</button>
+        <button type="button" class="opt wide" data-v="平日晚上">平日晚上</button>
+        <button type="button" class="opt wide" data-v="週末">週末</button>
+      </div>
+    </div>
+    <div><label for="fBy">今天為您諮詢的夥伴（選填）</label><input type="text" id="fBy" maxlength="20" placeholder="不知道可以空白"></div>
+  </div>
+</section>
+
+<!-- 14 完成 -->
+<section class="step" data-step="done" data-plain="1">
+  <div class="done-hero">
+    <img src="images/thanks.webp" alt="深藍桌面上的咖啡、金紅色花束、綁著金色緞帶的名片與鋼筆" width="1400" height="933">
+    <div class="txt">
+      <h2>感謝您今日的來訪，<br>祝您生意興隆！</h2>
+      <p id="doneLine">您的回饋已經送到分會。</p>
+    </div>
+  </div>
+  <div class="passport" id="passport">
+    <h3>您的 B 點</h3>
+    <div class="goals" id="passGoals"></div>
+    <div class="callnote" id="callNote"></div>
+  </div>
+  <div class="nav"><button class="btn btn-back" type="button" id="again">重新填一份（給下一位來賓）</button></div>
+</section>
+
+<div class="nav" id="navBar">
+  <button class="btn btn-back" type="button" data-go="prev">← 上一題</button>
+  <button class="btn btn-main" type="button" data-go="next" id="nextBtn">下一題 →</button>
+</div>
+<div class="err" id="err" role="alert"></div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>本網頁由 <b>Claude AI</b> 製作</span>
+    <a href="https://www.bymyway.com/" target="_blank" rel="noopener">出品人 <b>大樹教練</b></a>
+    <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">友善連結 <b>榮樹下</b></a>
+    <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener"><b>顧問師天團・人才軍火庫</b></a>
+    <div class="copy">BNI 標準來賓回饋分享表・手機互動版</div>
+  </div>
+</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "/api/bni-feedback";
+  var KEY = "bni-feedback-draft-v1";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },2400); }
+
+  /* ---------- 網址帶入分會與諮詢人員 ---------- */
+  var qs = new URLSearchParams(location.search);
+  var CH = (qs.get("c")||"").trim().slice(0,30);
+  var BY = (qs.get("by")||"").trim().slice(0,20);
+  function chName(){ return CH || ($("#chInput").value||"").trim(); }
+  function chLabel(){ var c=chName(); if(!c) return "BNI 分會"; return /^BNI/i.test(c)? c : "BNI "+c; }
+  function paintCh(){ $$(".chTitle").forEach(function(e){ e.textContent=chLabel(); }); $("#brandCh").textContent = chName()? chLabel() : "BNI 來賓回饋"; document.title = chLabel()+"・來賓回饋分享表"; }
+  if(!CH) $("#chField").hidden=false;
+  $("#chInput").addEventListener("input", paintCh);
+  if(BY) $("#fBy").value = BY;
+  var d=new Date(); $("#today").textContent = "日期："+d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日";
+  paintCh();
+
+  /* ---------- 動態選項 ---------- */
+  var INDUSTRIES = ["室內設計","裝潢工程","會計記帳","律師法務","保險理財","銀行貸款","不動產","行銷廣告","印刷設計","攝影影像","餐飲美食","醫療診所","健康美容","資訊網站","教育培訓","企業顧問"];
+  $("#meetGrid").innerHTML = INDUSTRIES.map(function(n){ return '<button type="button" class="opt wide" data-v="'+n+'">'+n+'</button>'; }).join("") + '<button type="button" class="opt wide" data-v="其他" data-other="1"><span class="sym">＋</span>其他</button>';
+  var REASON_NO = ["開會時間太早","費用考量","出席要求","還不了解規則","目前沒有需求","我的行業已有會員","想先多來幾次"];
+  var REASON_YES = ["想擴大人脈","想要穩定的引薦","想學商務技巧","喜歡這個團隊氛圍","想找合作夥伴"];
+  function paintReasons(yes){
+    $("#reasonTitle").textContent = yes ? "最吸引您的是？（可複選）" : "主要的考量是？（可複選）";
+    var list = yes ? REASON_YES : REASON_NO;
+    $("#reasonGrid").innerHTML = list.map(function(n){ return '<button type="button" class="opt wide" data-v="'+n+'">'+n+'</button>'; }).join("") + '<button type="button" class="opt wide" data-v="其他" data-other="1"><span class="sym">＋</span>其他</button>';
+    ans.reason = []; syncPressed(); toggleOther("reason", false);
+  }
+  var CHANNELS = [["轉介紹","#C9A227"],["網路","#14213D"],["陌生開發","#C8102E"],["其他","#8a93a8"]];
+  $("#mix").innerHTML = CHANNELS.map(function(c,i){
+    return '<div class="row"><span class="nm"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+c[1]+';margin-right:8px;vertical-align:middle"></span>'+c[0]+'</span>'+
+      '<div class="stepper"><button type="button" data-mix="'+i+'" data-d="-10" aria-label="'+c[0]+'減少">−</button><output id="mix'+i+'">0%</output><button type="button" data-mix="'+i+'" data-d="10" aria-label="'+c[0]+'增加">＋</button></div></div>';
+  }).join("");
+
+  /* ---------- 狀態 ---------- */
+  var ans = {source:"",impress:[],again:"",similar:"",compare:"",value:"",referral:"",goals:[],channel:{},team:"",meet:[],join:"",reason:[],callback:[]};
+  var other = {};
+  var mix = [0,0,0,0];
+  var steps = $$(".step"), cur = 0;
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ans:ans,other:other,mix:mix,cur:cur,ch:$("#chInput").value,
+    f:[$("#fName").value,$("#fPhone").value,$("#fBiz").value,$("#fBy").value]})); }catch(e){} }
+  function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(!s) return;
+    Object.keys(ans).forEach(function(k){ if(s.ans && k in s.ans) ans[k]=s.ans[k]; });
+    other=s.other||{}; mix=s.mix||mix; if(!CH && s.ch) $("#chInput").value=s.ch;
+    if(s.f){ $("#fName").value=s.f[0]||""; $("#fPhone").value=s.f[1]||""; $("#fBiz").value=s.f[2]||""; if(!BY) $("#fBy").value=s.f[3]||""; }
+    if(ans.join) paintReasons(ans.join==="是"); if(s.ans && s.ans.reason) ans.reason=s.ans.reason;
+    cur = Math.min(s.cur||0, steps.length-2);
+  }catch(e){} }
+
+  function syncPressed(){
+    $$("[data-key]").forEach(function(g){
+      var k=g.getAttribute("data-key"), multi=g.getAttribute("data-mode")==="multi", max=+g.getAttribute("data-max")||99;
+      var v=ans[k]; var n= multi? v.length : 0;
+      $$(".opt",g).forEach(function(b){
+        var on = multi ? v.indexOf(b.dataset.v)>=0 : v===b.dataset.v;
+        b.setAttribute("aria-pressed", on?"true":"false");
+        b.classList.toggle("dim", multi && !on && n>=max);
+      });
+    });
+    $$("[data-key-extra]").forEach(function(b){ var k=b.dataset.keyExtra; b.setAttribute("aria-pressed", ans[k].indexOf(b.dataset.v)>=0?"true":"false"); });
+    $("#impCount").textContent = "已選 "+ans.impress.filter(function(x){return x!=="其他";}).length+" / 3";
+    $("#meetCount").textContent = "已選 "+ans.meet.length+" / 5";
+    $("#cmpBox").classList.toggle("on", ans.similar==="是");
+    $("#reasonBox").classList.toggle("on", !!ans.join);
+    $$(".other").forEach(function(o){ var k=o.dataset.otherOf; var on = Array.isArray(ans[k]) ? ans[k].indexOf("其他")>=0 : ans[k]==="其他"; o.classList.toggle("on", on); var i=$("input",o); if(i && other[k]!=null && i.value!==other[k]) i.value=other[k]; });
+    paintMix();
+  }
+  function toggleOther(k,on){ var o=$('.other[data-other-of="'+k+'"]'); if(o){ o.classList.toggle("on",on); if(on) setTimeout(function(){ var i=$("input",o); if(i) i.focus(); },60); } }
+
+  function pick(k, v, multi, max, isOther){
+    if(multi){
+      var a=ans[k], i=a.indexOf(v);
+      var counted = k==="impress" ? a.filter(function(x){return x!=="其他";}).length : a.length;
+      if(i>=0) a.splice(i,1);
+      else if(k==="impress" && v==="其他") a.push(v);
+      else if(counted>=max){ toast("最多選 "+max+" 個，先取消一個再選"); return; }
+      else a.push(v);
+      if(isOther) toggleOther(k, a.indexOf("其他")>=0);
+    } else {
+      ans[k]=v;
+      if(k==="join") paintReasons(v==="是");
+      if(k==="similar" && v==="否") ans.compare="";
+      if(isOther) toggleOther(k, true);
+    }
+    syncPressed(); save(); $("#err").textContent="";
+    var step = steps[cur].dataset.step;
+    var auto = !multi && !isOther && ["source","again","value","referral","team"].indexOf(k)>=0;
+    if(k==="compare") auto=true;
+    if(auto) setTimeout(function(){ go(1); }, 380);
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest(".opt"); if(!b) return;
+    var g = b.closest("[data-key]"); var k, multi, max;
+    if(b.dataset.keyExtra){ k=b.dataset.keyExtra; multi=true; max=3; }
+    else if(g){ k=g.getAttribute("data-key"); multi=g.getAttribute("data-mode")==="multi"; max=+g.getAttribute("data-max")||99; }
+    else return;
+    pick(k, b.dataset.v, multi, max, b.dataset.other==="1");
+  });
+  $$(".other input").forEach(function(i){ i.addEventListener("input", function(){ other[i.closest(".other").dataset.otherOf]=i.value; save(); }); });
+  ["#fName","#fPhone","#fBiz","#fBy","#chInput"].forEach(function(s){ $(s).addEventListener("input", save); });
+
+  /* ---------- 客戶來源 ---------- */
+  function paintMix(){
+    var total = mix.reduce(function(a,b){return a+b;},0);
+    mix.forEach(function(v,i){ $("#mix"+i).textContent=v+"%"; });
+    $("#stack").innerHTML = mix.map(function(v,i){ return '<i style="width:'+v+'%;background:'+CHANNELS[i][1]+'"></i>'; }).join("");
+    var s=$("#mixSum"); s.textContent = total===100 ? "加起來 100%，剛剛好 ✓" : "加起來 "+total+"%"+(total>100?"，超過了一點":"");
+    s.classList.toggle("ok", total===100);
+    ans.channel = {}; CHANNELS.forEach(function(c,i){ if(mix[i]) ans.channel[c[0]]=mix[i]; });
+  }
+  $("#mix").addEventListener("click", function(e){
+    var b=e.target.closest("[data-mix]"); if(!b) return;
+    var i=+b.dataset.mix, dlt=+b.dataset.d, total=mix.reduce(function(a,c){return a+c;},0);
+    if(dlt>0 && total>=100){ toast("已經 100% 了，先把別項減一點"); return; }
+    mix[i]=Math.max(0,Math.min(100,mix[i]+dlt)); paintMix(); save();
+  });
+
+  /* ---------- 換頁 ---------- */
+  var QSTEPS = steps.filter(function(s){ return s.dataset.q; }).length;
+  function need(){
+    var st = steps[cur].dataset.step;
+    var single = {source:1,again:1,similar:1,value:1,referral:1,team:1,join:1};
+    if(st==="intro"){ if(!chName()) return "請先寫一下今天參加的分會名稱"; return ""; }
+    if(single[st] && !ans[st]) return "請點選一個答案";
+    if(st==="similar" && ans.similar==="是" && !ans.compare) return "請再點一下：和其他活動比起來，BNI 較？";
+    if(st==="impress" && !ans.impress.length) return "至少選一個印象深刻的地方";
+    if(st==="goals" && !ans.goals.length) return "至少選一個您想去的方向";
+    if(st==="contact"){
+      if(!$("#fName").value.trim()) return "請留下您的大名";
+      if(!/^[0-9+\-()\s#]{8,20}$/.test($("#fPhone").value.trim())) return "請留下正確的電話，例如 0912-345-678";
+      if(!$("#fBiz").value.trim()) return "請寫一下您的主要業務";
+    }
+    return "";
+  }
+  function paint(){
+    steps.forEach(function(s,i){ s.classList.toggle("on", i===cur); });
+    var st = steps[cur].dataset.step;
+    $("#navBar").style.display = (st==="intro"||st==="done") ? "none" : "";
+    $("#nextBtn").textContent = st==="contact" ? "送出回饋 ✓" : (st==="bridge" ? "開始 →" : "下一題 →");
+    var q = +steps[cur].dataset.q || 0;
+    var pct = st==="done" ? 100 : Math.round((q / QSTEPS) * 100);
+    if(st==="bridge") pct = Math.round((6.5/QSTEPS)*100);
+    $("#progBar").style.width=pct+"%"; $("#progPct").textContent=pct+"%";
+    $("#err").textContent="";
+    window.scrollTo(0,0);
+  }
+  function go(dir){
+    if(dir>0){ var m=need(); if(m){ $("#err").textContent=m; return; } }
+    if(dir>0 && steps[cur].dataset.step==="contact"){ submit(); return; }
+    cur = Math.max(0, Math.min(steps.length-2, cur+dir)); save(); paint();
+  }
+  $$("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.dataset.go==="next"?1:-1); }); });
+
+  /* ---------- 送出 ---------- */
+  var sending=false;
+  function submit(){
+    if(sending) return; sending=true;
+    var btn=$("#nextBtn"); btn.disabled=true; btn.textContent="送出中…";
+    var out = JSON.parse(JSON.stringify(ans));
+    ["source","impress","goals","meet","reason"].forEach(function(k){
+      var t=(other[k]||"").trim(); if(!t) return;
+      if(Array.isArray(out[k])) out[k]=out[k].map(function(x){ return x==="其他" ? "其他："+t : x; });
+      else if(out[k]==="其他") out[k]="其他："+t;
+    });
+    var body = {chapter:chName(), consultant:$("#fBy").value.trim(), name:$("#fName").value.trim(), phone:$("#fPhone").value.trim(), business:$("#fBiz").value.trim(), answers:out};
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(x){ if(!x.ok || !x.j.ok) throw new Error((x.j&&x.j.error)||"送出失敗"); finish(body); })
+      .catch(function(e){ $("#err").textContent = (e && e.message && e.message!=="Failed to fetch") ? e.message : "網路好像不太穩，請再按一次送出"; })
+      .then(function(){ sending=false; btn.disabled=false; if(steps[cur].dataset.step==="contact") btn.textContent="送出回饋 ✓"; });
+  }
+  var ICON = {"增加營業額":"revenue","增加顧客數":"customers","展店":"stores","壯大團隊":"team","找合作廠商":"partners","接高客單案子":"highticket","提升知名度":"brand","增加淨收益":"netprofit"};
+  function finish(b){
+    var gs = b.answers.goals||[];
+    $("#passGoals").innerHTML = gs.map(function(g){ var ic=ICON[g]||"compass"; return '<span><img src="images/ic-'+ic+'.webp" alt="">'+g.replace(/[<>&]/g,"")+'</span>'; }).join("");
+    var who = b.consultant ? b.consultant : "分會夥伴";
+    var name = b.name.replace(/[<>&]/g,"");
+    if(b.answers.join==="是"){
+      $("#doneLine").textContent = name+"，歡迎您！分會會盡快和您聯繫入會的下一步。";
+      $("#callNote").textContent = "下一步："+who+"會和您約時間，聊聊怎麼帶著這些 B 點，在分會裡找到搭橋的夥伴。";
+    } else {
+      $("#doneLine").textContent = name+"，謝謝您的真心回饋。";
+      $("#callNote").textContent = "48 小時內，"+who+"會打一通約 3 分鐘的電話給您，不是推銷，是想聽聽您真正的想法。";
+    }
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    cur = steps.length-1; paint(); confetti();
+  }
+  $("#again").addEventListener("click", function(){ location.reload(); });
+
+  /* ---------- 灑金紙 ---------- */
+  function confetti(){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c=$("#fx"), x=c.getContext("2d"), W=c.width=innerWidth, H=c.height=innerHeight, ps=[], cols=["#C9A227","#e3bf4f","#C8102E","#14213D","#ffffff"];
+    for(var i=0;i<140;i++) ps.push({x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[i%5],a:Math.random()*6});
+    var t=0; (function f(){ x.clearRect(0,0,W,H); ps.forEach(function(p){ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.a+=.2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }); if(++t<150) requestAnimationFrame(f); else x.clearRect(0,0,W,H); })();
+  }
+
+  /* ---------- 表頭回頂 ---------- */
+  $("#brandTop").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ if(window.scrollY>2) window.scrollTo({top:0,behavior:"instant"}); },700); });
+
+  /* ---------- 分會幹部連結產生器 ---------- */
+  var BASE = "https://event.bymyway.com/curated/bni-feedback/";
+  function genLink(){ var p=new URLSearchParams(); var c=$("#genCh").value.trim(), y=$("#genBy").value.trim(); if(c) p.set("c",c); if(y) p.set("by",y); var s=p.toString(); return BASE+(s?"?"+s:""); }
+  function paintGen(){ var u=genLink(); $("#genOut").textContent=u; $("#genLine").href="https://line.me/R/msg/text/?"+encodeURIComponent("歡迎您今天來到我們分會！花 2 分鐘留下您的回饋："+u); }
+  ["#genCh","#genBy"].forEach(function(s){ $(s).addEventListener("input", paintGen); });
+  $("#genCopy").addEventListener("click", function(){ var u=genLink(); (navigator.clipboard? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("已複製連結"); }).catch(function(){ toast("請長按上面的連結複製"); }); });
+  if(CH) $("#genCh").value=CH; if(BY) $("#genBy").value=BY; paintGen();
+
+  load(); syncPressed(); paintCh(); paint();
+})();
+</script>
+<script>
+/* 大樹網頁「不斷詞＋不留孤字」小程式（2026-11-30 軍師）
+   直接整段貼進 index.html 最後的 <script> 裡（不要外連）。CSS 另外要有：
+   .nw{white-space:nowrap}
+   做的事：網頁打開時，把「數字＋單位、括號來源、書名、引號短語、英文詞組」包成不換行，
+   再用瀏覽器中文斷詞把兩字以上的詞包成不換行（詞語不拆），再把每段文字的最後 4 個字（結尾是標點就 5 個）黏在一起，避免最後一行只剩一兩個字。 */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（<wbr>），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
